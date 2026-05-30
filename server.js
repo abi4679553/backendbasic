@@ -1,10 +1,13 @@
+require('dotenv').config();
 const express = require("express")
-const app = express();
-const port = 5000;
+const listen = require("./lconfig/Listen")
+const mongoose = require('mongoose')
+const connectDB = require('./lconfig/database');
 
-app.listen(port,()=>{
-    console.log("backend running")
-})
+const app = express();
+
+
+
 
 for(i=0;i<=5;i++){
     console.log("value:",i)
@@ -13,3 +16,6 @@ for(i=0;i<=5;i++){
 app.get('/',(req,res)=>{
     res.send(i)
 })
+
+listen(app);
+connectDB(mongoose);
